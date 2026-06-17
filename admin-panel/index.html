@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fin Tobis? — Admin Command Center</title>
+  <meta name="description" content="Admin dashboard for Fin Tobis Agadir Bus — manage simulations, monitor Firebase RTDB sessions, and debug the transit network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ LOGIN SCREEN ═══════════════════════════ -->
+  <div id="passcode-screen" class="passcode-screen">
+    <div class="login-card">
+
+      <!-- Logo & Title (centered) -->
+      <div class="login-brand">
+        <div class="login-brand-icon">
+          <img src="logo.png" alt="Fin Tobis" class="login-brand-logo">
+        </div>
+        <h1 class="login-brand-name">Fin Tobis</h1>
+        <p class="login-brand-sub">Transit Logistics Admin Access</p>
+      </div>
+
+      <!-- Form -->
+      <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+        <div class="login-field" id="field-user">
+          <label class="login-label" for="login-user">USERNAME</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input
+              type="text"
+              id="login-user"
+              class="login-input"
+              placeholder="Enter your admin ID"
+              autocomplete="username"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <div class="login-field" id="field-pass">
+          <label class="login-label" for="login-pass">PASSWORD</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input
+              type="password"
+              id="login-pass"
+              class="login-input"
+              placeholder="Enter password"
+              autocomplete="current-password"
+            />
+            <button type="button" class="login-eye-btn" id="login-eye-btn" onclick="togglePasswordVisibility()" tabindex="-1">
+              <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-error hidden" id="login-error">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="login-error-msg">Incorrect credentials, try again</span>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="login-submit-btn">
+          <span id="login-btn-label">Sign In</span>
+          <svg class="login-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <div class="login-spinner hidden" id="login-spinner"></div>
+        </button>
+      </form>
+
+      <!-- Secure badge -->
+      <div class="login-secure-badge">
+        <div class="login-secure-line"></div>
+        <div class="login-secure-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Secure Terminal Connection
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="login-copyright">
+      &copy; 2026 Fin Tobis Logistics. Authorized personnel only.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ MAIN DASHBOARD ═══════════════════════════ -->
+  <div id="dashboard" class="dashboard hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="Fin Tobis" class="sidebar-logo-img">
+        <div>
+          <div class="sidebar-logo-name">Fin Tobis</div>
+          <div class="sidebar-logo-sub">Transit Logistics</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" id="nav-overview" onclick="showSection('overview')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+        <a class="nav-item" id="nav-simulator" onclick="showSection('simulator')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Bus Simulator
+        </a>
+        <a class="nav-item" id="nav-firebase" onclick="showSection('firebase')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Firebase Monitor
+        </a>
+        <a class="nav-item" id="nav-routes" onclick="showSection('routes')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Bus Routes
+        </a>
+        <a class="nav-item" id="nav-route-manager" onclick="showSection('route-manager')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Route Manager
+        </a>
+        <a class="nav-item" id="nav-alerts" onclick="showSection('alerts')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Alert Editor
+        </a>
+        <a class="nav-item" id="nav-logs" onclick="showSection('logs')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Activity Logs
+        </a>
+        <a class="nav-item" id="nav-console" onclick="openConsole()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          System Console
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item nav-item-logout" onclick="logoutPanel()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-menu-btn" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="topbar-section-label" id="topbar-section">Overview</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-icon-btn" onclick="openNotifications()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div class="notif-dot" id="notif-dot"></div>
+          </button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW SECTION -->
+      <section class="section active" id="section-overview">
+        <!-- Hidden elements to preserve IDs for JS -->
+        <div id="overview-live-dot" class="live-dot-sm" style="display:none;"></div>
+        <span id="overview-live-text" style="display:none;">SYSTEM LIVE</span>
+
+        <div class="ov-header">
+          <div class="ov-header-left">
+            <h1 class="ov-title">Overview</h1>
+            <p class="ov-subtitle">Real-time transit operations and network health.</p>
+          </div>
+          <div class="ov-header-actions">
+            <button class="btn btn-primary ov-btn" id="sim-btn-overview" onclick="toggleSimulation()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span id="sim-btn-overview-label">New Simulation</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid ov-stats-grid">
+          <div class="stat-card ov-stat-card">
+            <div class="ov-stat-top">
+              <span class="ov-stat-label">ACTIVE BUSES</span>
+              <div class="ov-stat-icon ov-stat-icon-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 16V6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-10v3h12V6H6zm0 5v5h12v-5H6zm1.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM7 20h2v2H7zm8 0h2v2h-2z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value ov-stat-value" id="stat-buses-val">0</div>
+            <span class="ov-stat-desc">Current network fleet</span>
+          </div>
+          <div class="stat-card ov-stat-card">
+            <div class="ov-stat-top">
+              <span class="ov-stat-label">TOTAL ROUTES</span>
+              <div class="ov-stat-icon ov-stat-icon-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="4" r="2"/><circle cx="19" cy="20" r="2"/><path d="M5 6c0 4 14 4 14 8s-14 4-14 4"/><polyline points="15 18 19 18 19 18"/></svg>
+              </div>
+            </div>
+            <div class="stat-value ov-stat-value" id="stat-routes-val">6</div>
+            <span class="ov-stat-desc">Operational regional lines</span>
+          </div>
+          <div class="stat-card ov-stat-card">
+            <div class="ov-stat-top">
+              <span class="ov-stat-label">DB SESSIONS</span>
+              <div class="ov-stat-icon ov-stat-icon-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 9c0 1.66 4 3 9 3s9-1.34 9-3"/><path d="M3 14c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              </div>
+            </div>
+            <div class="stat-value ov-stat-value" id="stat-sessions-val">0</div>
+            <span class="ov-stat-desc">Firebase realtime nodes</span>
+          </div>
+          <div class="stat-card ov-stat-card">
+            <div class="ov-stat-top">
+              <span class="ov-stat-label">SIM STATUS</span>
+              <div class="ov-stat-icon ov-stat-icon-warning">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16"/></svg>
+              </div>
+            </div>
+            <div class="stat-value ov-stat-value" id="stat-sim-val">OFF</div>
+            <span class="ov-stat-desc">Simulation engine status</span>
+          </div>
+        </div>
+
+        <div class="topology-card ov-topology-card">
+          <div class="topology-header ov-topology-header">
+            <div class="ov-topology-title-row">
+              <h3 class="topology-title">Live Network Topology</h3>
+              <div class="topology-dots-row ov-topology-legend">
+                <div class="topo-dot-item"><div class="topo-dot topo-success"></div><span>Live</span></div>
+                <div class="topo-dot-item"><div class="topo-dot topo-info"></div><span>Simulated</span></div>
+                <div class="topo-dot-item"><div class="topo-dot topo-muted"></div><span>Offline</span></div>
+                <div class="topo-active-count"><span id="topo-active-count">0</span> active</div>
+              </div>
+            </div>
+            <p class="topology-desc">Monitoring interconnected nodes across Agadir Metro area.</p>
+          </div>
+          <div class="topology-grid ov-topology-table" id="topology-grid"></div>
+        </div>
+
+        <div class="ov-bottom-row">
+          <div class="card ov-bottom-card">
+            <div class="card-header">
+              <div class="ov-bottom-card-title-row">
+                <div class="card-icon-wrap card-icon-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <h3 class="card-title">System Health Monitor</h3>
+              </div>
+              <div class="stable-badge"><div class="stable-dot"></div>STABLE</div>
+            </div>
+            <div class="ov-health-stats">
+              <div class="ov-health-item">
+                <span class="ov-health-label">Firebase Latency</span>
+                <span class="ov-health-value mono" id="overview-latency">—</span>
+              </div>
+              <div class="ov-health-item">
+                <span class="ov-health-label">Active Instances</span>
+                <span class="ov-health-value"><strong id="sim-count-overview">0</strong></span>
+              </div>
+              <div class="ov-health-item">
+                <span class="ov-health-label">Engine Version</span>
+                <span class="ov-health-value" id="sim-badge-overview">v2.4.0</span>
+              </div>
+            </div>
+            <div class="mini-sessions ov-mini-sessions" id="overview-sessions-list">
+              <div class="session-empty">No active sessions</div>
+            </div>
+          </div>
+
+          <div class="card ov-bottom-card ov-alerts-card">
+            <div class="card-header">
+              <div class="ov-bottom-card-title-row">
+                <div class="card-icon-wrap card-icon-red">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3 class="card-title">Active Alerts</h3>
+              </div>
+              <span class="card-badge card-badge-red"><span id="log-count">1</span> ALERT</span>
+            </div>
+            <div class="ov-alert-content">
+              <div class="ov-alert-row">
+                <div class="ov-alert-dot"></div>
+                <div class="ov-alert-info">
+                  <span class="ov-alert-msg">System monitoring active</span>
+                  <span class="ov-alert-time">Review logs for details</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-outline-red btn-full mt-4" onclick="openConsole()">Launch Console</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULATOR SECTION -->
+      <section class="section" id="section-simulator">
+        <div class="section-header">
+          <h1 class="section-title">Bus Simulator</h1>
+          <p class="section-desc">Control the simulation engine — start/stop virtual buses across all 6 Agadir routes.</p>
+        </div>
+
+        <div class="sim-control-card">
+          <div class="sim-status-row">
+            <div class="sim-status-indicator" id="sim-indicator">
+              <div class="sim-pulse" id="sim-pulse"></div>
+              <span id="sim-status-label">Simulation Stopped</span>
+            </div>
+            <div class="sim-version-badge">v2.4.0</div>
+          </div>
+
+          <div class="sim-stats-row">
+            <div class="sim-stat">
+              <span class="sim-stat-val" id="sim-active-count">0</span>
+              <span class="sim-stat-label">Active Instances</span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-val" id="sim-routes-val">6</span>
+              <span class="sim-stat-label">Total Routes</span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-val" id="sim-uptime-val">0s</span>
+              <span class="sim-stat-label">Uptime</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-xl" id="sim-main-btn" onclick="toggleSimulation()">
+            <span id="sim-main-label">Lancer Simulation</span>
+          </button>
+        </div>
+
+        <div class="routes-grid" id="sim-routes-grid"></div>
+      </section>
+
+      <!-- FIREBASE SECTION -->
+      <section class="section" id="section-firebase">
+        <div class="section-header">
+          <h1 class="section-title">Firebase Monitor</h1>
+          <p class="section-desc">Live connection to RTDB — real-time session tracking and diagnostics.</p>
+        </div>
+
+        <div class="firebase-header-cards">
+          <div class="fb-stat-card">
+            <div class="fb-stat-label">Project ID</div>
+            <div class="fb-stat-val mono">buss-app-dc51c</div>
+          </div>
+          <div class="fb-stat-card">
+            <div class="fb-stat-label">Database Region</div>
+            <div class="fb-stat-val mono">europe-west1</div>
+          </div>
+          <div class="fb-stat-card">
+            <div class="fb-stat-label">Latency</div>
+            <div class="fb-stat-val" id="fb-latency-val">—</div>
+          </div>
+          <div class="fb-stat-card">
+            <div class="fb-stat-label">Connection</div>
+            <div class="fb-stat-val fb-connecting" id="fb-connection-val">Connecting…</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Live Sessions</h3>
+            <button class="btn-sm btn-outline" onclick="runDiagnostics()">Run Diagnostics</button>
+          </div>
+          <div class="sessions-list" id="firebase-sessions-list">
+            <div class="session-empty">Connecting to Firebase…</div>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h3 class="card-title mb-3">Database Operations</h3>
+          <div class="db-ops-grid">
+            <button class="btn btn-outline" onclick="runDiagnostics()">Ping Database</button>
+            <button class="btn btn-outline-red" onclick="resetAllSessions()">Reset All Sessions</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTES SECTION -->
+      <section class="section" id="section-routes">
+        <div class="section-header">
+          <h1 class="section-title">Bus Routes</h1>
+          <p class="section-desc">All <span id="routes-count-label">6</span> Agadir metropolitan bus lines — stops, directions, and live coverage.</p>
+        </div>
+        <div class="routes-list" id="routes-list"></div>
+      </section>
+
+      <!-- ROUTE MANAGER SECTION -->
+      <section class="section" id="section-route-manager">
+        <div class="section-header">
+          <h1 class="section-title">Route Manager</h1>
+          <p class="section-desc">Add, edit, and delete bus lines and stops. Changes sync to the mobile app via Firebase.</p>
+        </div>
+        <div class="rm-toolbar">
+          <button class="btn btn-primary" onclick="addNewRoute()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add New Line
+          </button>
+          <button class="btn btn-outline" onclick="seedRoutesToFirebase()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Seed Default Routes
+          </button>
+          <span class="rm-sync-status" id="rm-sync-status">
+            <span class="rm-sync-dot"></span>
+            Synced with Firebase
+          </span>
+        </div>
+        <div id="route-manager-list"></div>
+      </section>
+
+      <!-- ALERTS SECTION -->
+      <section class="section" id="section-alerts">
+        <div class="section-header">
+          <div class="section-live-row">
+            <div class="live-dot-sm" id="alert-status-dot" style="background:var(--success)"></div>
+            <span class="section-live-label" id="alert-status-label">ALERT ACTIVE</span>
+          </div>
+          <h1 class="section-title">Alert Editor</h1>
+          <p class="section-desc">Edit the alert banner shown to users in the Khotot tab. Changes appear instantly on all devices.</p>
+        </div>
+
+        <!-- Current Alert Preview -->
+        <div class="card" style="margin-bottom:1.25rem;border-color:rgba(245,158,11,.2);background:linear-gradient(135deg,rgba(245,158,11,.05),transparent)">
+          <div class="card-header" style="margin-bottom:0.75rem">
+            <div class="card-icon-wrap" style="background:rgba(245,158,11,.12);color:#F59E0B">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="card-badge" id="alert-preview-badge">LIVE PREVIEW</div>
+          </div>
+          <div style="padding:0.75rem 1rem;background:rgba(255,255,255,.03);border-radius:10px;border:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(56,189,248,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><path d="M21.5 12H18l-3 9L9 3l-3 9H2.5"/></svg>
+              </div>
+              <div style="flex:1">
+                <div style="font-size:0.65rem;font-weight:900;color:var(--text-1);letter-spacing:1px" id="alert-preview-title">NTIIBAH / ALERTE</div>
+                <div style="font-size:0.78rem;color:var(--text-2);margin-top:2px;line-height:1.4" id="alert-preview-message">Tari9 m9to3a f Avenue Mohammed V. Tsnaw retard f Ligne 22.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor Form -->
+        <div class="card" style="margin-bottom:1.25rem">
+          <div class="card-header">
+            <div class="card-title">Edit Alert Content</div>
+          </div>
+
+          <!-- Enable toggle -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--border);margin-bottom:1rem">
+            <div>
+              <div style="font-size:0.88rem;font-weight:700;color:var(--text-1)">Alert Enabled</div>
+              <div style="font-size:0.75rem;color:var(--text-3)">Toggle visibility in the Khotot tab</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="alert-enabled" checked onchange="updateAlertPreview()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Title -->
+          <div style="margin-bottom:1rem">
+            <label style="font-size:0.78rem;font-weight:700;color:var(--text-2);letter-spacing:0.3px;display:block;margin-bottom:0.4rem">Alert Title</label>
+            <input type="text" id="alert-title" class="login-input" style="padding-left:1rem" placeholder="e.g. NTIIBAH / ALERTE" value="NTIIBAH / ALERTE" oninput="updateAlertPreview()">
+          </div>
+
+          <!-- Message -->
+          <div style="margin-bottom:1.25rem">
+            <label style="font-size:0.78rem;font-weight:700;color:var(--text-2);letter-spacing:0.3px;display:block;margin-bottom:0.4rem">Alert Message</label>
+            <textarea id="alert-message" class="login-input" style="padding-left:1rem;min-height:80px;resize:vertical;line-height:1.5" placeholder="Write the alert message..." oninput="updateAlertPreview()">Tari9 m9to3a f Avenue Mohammed V. Tsnaw retard f Ligne 22.</textarea>
+          </div>
+
+          <!-- Actions -->
+          <div style="display:flex;gap:0.75rem">
+            <button class="btn btn-primary" onclick="publishAlert()" style="flex:1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Publish Alert
+            </button>
+            <button class="btn btn-outline" onclick="disableAlert()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              Disable
+            </button>
+          </div>
+        </div>
+
+        <!-- History hint -->
+        <div class="card card-dark" style="opacity:0.7">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-3);flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div style="font-size:0.78rem;color:var(--text-3)">Last published: <span id="alert-last-published">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGS SECTION -->
+      <section class="section" id="section-logs">
+        <div class="section-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
+            <h1 class="section-title">Activity Logs</h1>
+            <button class="btn-sm btn-outline" onclick="clearLogs()">Clear Logs</button>
+          </div>
+          <p class="section-desc">Recent admin actions, system events, and Firebase updates.</p>
+        </div>
+        <div class="card">
+          <div class="logs-container" id="logs-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CONSOLE MODAL -->
+  <div class="modal-overlay hidden" id="console-overlay" onclick="closeConsoleOutside(event)">
+    <div class="console-modal" id="console-modal">
+      <div class="console-header">
+        <div class="console-dots">
+          <div class="console-dot red"></div>
+          <div class="console-dot yellow"></div>
+          <div class="console-dot green"></div>
+        </div>
+        <span class="console-title">SYSTEM CONSOLE</span>
+        <button class="console-close" onclick="closeConsole()">&#x2715;</button>
+      </div>
+      <div class="console-body" id="console-body"></div>
+      <div class="console-input-row">
+        <span class="console-prompt">$</span>
+        <input type="text" class="console-input" id="console-input" placeholder="Type a command (help, status, ping, clear)…" onkeydown="handleConsoleInput(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div class="modal-overlay hidden" id="reset-overlay" onclick="closeResetOutside(event)">
+    <div class="confirm-modal">
+      <div class="confirm-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 class="confirm-title">Reset All Sessions</h2>
+      <p class="confirm-body">This will permanently delete ALL active bus sessions from Firebase RTDB. Simulation data will also be cleared.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmReset()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

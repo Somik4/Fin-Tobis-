@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="busBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFE9D6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Decorative motion arcs behind the bus -->
+  <g stroke="#FFFFFF" stroke-opacity="0.18" stroke-linecap="round" fill="none">
+    <path d="M 250 770 Q 380 690 500 770" stroke-width="22"/>
+    <path d="M 210 850 Q 380 760 550 850" stroke-width="14"/>
+  </g>
+
+  <!-- Bus body -->
+  <g transform="translate(190 250)">
+    <rect x="0" y="0" width="640" height="380" rx="84" ry="84" fill="url(#busBody)"/>
+    <rect x="40" y="22" width="560" height="40" rx="20" fill="#FFFFFF" opacity="0.55"/>
+    <rect x="80" y="84" width="480" height="40" rx="14" fill="#3D1A00"/>
+    <rect x="100" y="92" width="80" height="24" rx="6" fill="#FFB870"/>
+    <rect x="200" y="92" width="160" height="24" rx="6" fill="#FFB870"/>
+    <rect x="380" y="92" width="60" height="24" rx="6" fill="#FFB870"/>
+    <rect x="80" y="148" width="480" height="120" rx="22" fill="#3D1A00"/>
+    <rect x="96" y="160" width="220" height="96" rx="14" fill="#FF7A1A" opacity="0.85"/>
+    <rect x="324" y="160" width="220" height="96" rx="14" fill="#FF7A1A" opacity="0.85"/>
+    <path d="M 110 170 L 200 170 L 170 230 L 110 230 Z" fill="#FFFFFF" opacity="0.22"/>
+    <path d="M 340 170 L 430 170 L 400 230 L 340 230 Z" fill="#FFFFFF" opacity="0.22"/>
+    <rect x="316" y="148" width="8" height="120" fill="#FFE9D6"/>
+    <rect x="80" y="296" width="480" height="14" rx="6" fill="#FFE0BE"/>
+    <circle cx="158" cy="380" r="62" fill="#3D1A00"/>
+    <circle cx="158" cy="380" r="32" fill="#FFFFFF"/>
+    <circle cx="158" cy="380" r="14" fill="#3D1A00"/>
+    <circle cx="482" cy="380" r="62" fill="#3D1A00"/>
+    <circle cx="482" cy="380" r="32" fill="#FFFFFF"/>
+    <circle cx="482" cy="380" r="14" fill="#3D1A00"/>
+  </g>
+</svg>
