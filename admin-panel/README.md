@@ -71,4 +71,3 @@ npx vercel --prod
 
 ---
 
-Built with ❤️ for the Agadir transit system — **EFET 2026**
